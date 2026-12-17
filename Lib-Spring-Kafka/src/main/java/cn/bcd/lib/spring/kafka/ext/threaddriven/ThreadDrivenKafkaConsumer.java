@@ -176,7 +176,7 @@ public abstract class ThreadDrivenKafkaConsumer implements AutoCloseable {
      */
     public void consume(KafkaConsumer<String, byte[]> consumer) {
         // 中断只结束当前线程；组级 running_consume 只由统一启动/关闭流程维护。
-        while (running_consume && !Thread.currentThread().isInterrupted()) {
+        while (running_consume) {
             try {
                 pollAndDispatch(consumer);
             } catch (Exception ex) {
@@ -185,7 +185,7 @@ public abstract class ThreadDrivenKafkaConsumer implements AutoCloseable {
                     Thread.currentThread().interrupt();
                     break;
                 }
-                if (!running_consume || Thread.currentThread().isInterrupted() || !retryAfterFailure(ex)) {
+                if (!running_consume || !retryAfterFailure(ex)) {
                     break;
                 }
             }
