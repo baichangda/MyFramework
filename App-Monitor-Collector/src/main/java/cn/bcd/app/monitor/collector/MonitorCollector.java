@@ -42,7 +42,7 @@ public class MonitorCollector {
     }
 
     // 同一个监控域只运行一个 Collector；不同域应使用不同的 topic 和 responseList。
-    @Scheduled(cron = "${lib.spring.monitor.client.collect-cron:${lib.spring.monitor.client.collectCron:0/15 * * * * *}}")
+    @Scheduled(cron = "${lib.spring.monitor.client.collectCron:0/15 * * * * *}")
     public synchronized void collect() {
         // 先读取监控名单，再广播采集请求。
         List<ServerData> servers = jdbcTemplate.query("select * from t_server_data",
